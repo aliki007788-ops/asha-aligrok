@@ -1,0 +1,19 @@
+اتصال موتور زبانی خارجی به Legacy Lite (اختیاری)
+================================================
+
+بدون این تنظیمات، فقط مهارت‌های قطعی و پاسخ آفلاین کار می‌کنند.
+
+روی سیستم دیگر Ollama یا هر سرور OpenAI-compatible را اجرا کنید.
+سپس قبل از START این متغیرها را تنظیم کنید:
+
+set ASHA_ENGINE=openai-compatible
+set ASHA_BASE_URL=http://192.168.1.10:11434/v1
+set ASHA_COMPAT_MODEL=llama3.2
+set ASHA_ALLOW_REMOTE=1
+set ASHA_API_KEY=
+
+برای فقط localhost:
+set ASHA_ALLOW_REMOTE=0
+set ASHA_BASE_URL=http://127.0.0.1:1234/v1
+
+نکته امنیتی: کلید API فقط در محیط سرور است، نه در Frontend.

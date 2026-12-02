@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#FBF6F1">
+  <meta name="description" content="آشا؛ پلتفرم هوش مصنوعی چندمنظوره، مستقل و توسعه‌پذیر">
+  <title>آشا | ASHA</title>
+  <style id="ASHA_LOCAL_FONT">
+    html,body,button,input,textarea,select{
+      font-family: Tahoma, "Segoe UI", "Iranian Sans", "Vazirmatn", sans-serif !important;
+    }
+  </style>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<button class="rail-open-btn hidden" id="rail-open-btn" onclick="toggleRail()" aria-label="باز کردن نوار">
+  <svg id="rail-open-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg>
+</button>
+<div class="page">
+  <header class="navbar">
+    <div class="nav-right">
+      <button class="avatar-btn" id="avatar-btn" onclick="toggleAvatarMenu()" title="حساب کاربری" aria-label="حساب کاربری">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c1.5-4 4.2-6 7-6s5.5 2 7 6"/></svg>
+      </button>
+    </div>
+    <div class="nav-center">
+      <div class="top-tools">
+        <button class="t-tool" title="گالری" onclick="toastCapability('image_generation')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h6v6H4zM14 6h6v4h-6zM14 14h6v4h-6zM4 16h6v2H4z"/></svg></button>
+        <button class="t-tool" title="ویدیو" onclick="toastCapability('video_generation')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 10l4-2v8l-4-2V10z"/></svg></button>
+        <button class="t-tool" title="تصویر" onclick="toastCapability('image_generation')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M3 16l5-4 4 3 4-5 5 6"/></svg></button>
+        <button class="t-tool" title="صوت و موسیقی" onclick="toastCapability('audio_generation')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+        <button class="t-tool" title="دستیارها" onclick="toggleAssistMenu()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="7" width="14" height="12" rx="3"/><circle cx="9" cy="12" r="1.3" fill="currentColor"/><circle cx="15" cy="12" r="1.3" fill="currentColor"/><path d="M9 16h6"/></svg></button>
+        <span class="tools-divider"></span>
+        <button class="model-chip" id="model-chip" onclick="toggleModels()"><span class="model-ico">◈</span><span id="model-label">در حال شناسایی موتور...</span><span class="chev">▾</span></button>
+      </div>
+      <button class="new-chat-btn" title="گفتگوی جدید" onclick="goHome()" aria-label="گفتگوی جدید"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></button>
+    </div>
+    <div class="nav-left">
+      <div class="logo" onclick="goJarchiyaHome()" title="بازگشت به جارچیا"><div class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z" fill="currentColor"/><path d="M12 7.5l-4 2.5v5l4 2.5 4-2.5v-5l-4-2.5z" fill="#fff" opacity=".9"/></svg></div><span class="logo-text">آشا</span></div>
+    </div>
+  </header>
+  <div class="banner" id="banner"><span>✨ یک هسته مستقل، حافظه پایدار و موتورهای هوش مصنوعی قابل‌تعویض</span><button class="banner-x" onclick="this.parentElement.remove()" aria-label="بستن">×</button></div>
+  <main class="workspace" id="workspace">
+    <div id="empty-state" class="empty-state">
+      <h1 class="hero-title">چی می‌خوای برات انجام بدم؟</h1>
+      <div class="feature-pills">
+        <button class="fpill" onclick="openWorkbench('skills')"><span>🧰</span>مهارت‌ها و ابزارها</button>
+        <button class="fpill" onclick="toastCapability('image_generation')"><span>🖼️</span>ساخت تصویر</button>
+        <button class="fpill" onclick="toastCapability('video_generation')"><span>🎬</span>ساخت ویدئو</button>
+        <button class="fpill" onclick="toastCapability('audio_generation')"><span>🎵</span>صوت و موسیقی</button>
+        <button class="fpill" onclick="toggleAssistMenu()"><span>🤖</span>دستیارهای تخصصی</button>
+        <button class="fpill" onclick="toastCapability('voice_input')"><span>🎙️</span>گفتار و دوبله</button>
+      </div>
+      <p class="composer-hint" style="margin-top:22px">وضعیت هر موتور و ابزار از سرور خوانده می‌شود؛ قابلیت غیرفعال به‌عنوان فعال نمایش داده نمی‌شود.</p>
+    </div>
+    <div id="messages" class="messages-box hidden" aria-live="polite"></div>
+  </main>
+  <div class="composer-wrap">
+    <div class="composer">
+      <textarea id="user-input" rows="1" placeholder="هرچی می‌خوای بپرس!" onkeydown="onEnter(event)" oninput="autoGrow(this)"></textarea>
+      <div class="composer-bottom">
+        <div class="composer-hint">هوش مصنوعی ممکن است اشتباه کند</div>
+        <div class="composer-actions">
+          <label class="deep-toggle"><input type="checkbox" id="deep-think"><span class="toggle-ui"></span><span class="toggle-label">تفکر عمیق</span></label>
+          <button class="c-btn" onclick="toastCapability('voice_input')" title="ورودی صوتی">🎤</button>
+          <button class="c-btn" onclick="document.getElementById('knowledge-file').click()" title="افزودن سند به دانش آشا">📎</button>
+          <input id="knowledge-file" type="file" accept=".txt,.md,.csv,.json,.pdf,.docx,.xlsx" hidden onchange="uploadKnowledgeFile(this.files[0]).catch(()=>{});this.value=''">
+          <button class="c-btn send" id="send-btn" onclick="sendMessage()" aria-label="ارسال پیام">↑</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<aside class="right-rail" id="right-rail">
+  <button class="rail-ico" onclick="openPanel()" title="منو"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button class="rail-ico active" onclick="goHome()" title="گفتگو"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6a3 3 0 013-3h10a3 3 0 013 3v8a3 3 0 01-3 3H10l-4 3v-3H7a3 3 0 01-3-3V6z"/></svg></button>
+  <button class="rail-ico" onclick="toggleModels()" title="موتورهای هوش مصنوعی">◈</button>
+  <button class="rail-ico" onclick="toastCapability('video_generation')" title="ویدئو">🎬</button>
+  <button class="rail-ico" onclick="toastCapability('image_generation')" title="تصویر">🖼️</button>
+  <button class="rail-ico" onclick="toastCapability('audio_generation')" title="صوت">♫</button>
+  <button class="rail-ico" onclick="openWorkbench('skills')" title="مهارت‌ها">🧰</button>
+  <div class="rail-gap"></div>
+  <button class="rail-ico dark" onclick="openWorkbench('memory')" title="حافظه">✦</button>
+  <button class="rail-ico" onclick="toast('پشتیبانی پس از راه‌اندازی سرویس پشتیبانی فعال می‌شود.')" title="پشتیبانی">ⓘ</button>
+  <button class="rail-ico" onclick="toggleThemeMenu()" title="تنظیمات">⚙</button>
+  <button class="rail-collapse" onclick="toggleRail()" title="جمع/باز نوار"><svg id="rail-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg></button>
+</aside>
+
+<div class="panel-backdrop hidden" id="panel-backdrop" onclick="closePanel()"></div>
+<aside class="side-panel" id="side-panel">
+  <div class="panel-card">
+    <button class="panel-close" onclick="closePanel()" title="بستن">›</button>
+    <div class="panel-user" onclick="closePanel();openAuth()"><div class="avatar">آ</div><div><div class="user-name">کاربر مهمان</div><div class="user-sub">فضای محلی این مرورگر</div></div></div>
+    <div class="panel-scroll">
+      <button class="side-item active" onclick="goHome();closePanel()"><span class="si">💬</span>گفتگو</button>
+      <button class="side-item" onclick="toggleModels()"><span class="si">✨</span>موتورهای هوش مصنوعی</button>
+      <button class="side-item" onclick="openWorkbench('history')"><span class="si">🕐</span>تاریخچه گفتگوها</button>
+      <button class="side-item" onclick="openWorkbench('memory')"><span class="si">🧠</span>حافظه زنده</button>
+      <div class="side-label">سرویس‌های تولید</div>
+      <div class="side-grid">
+        <button class="side-tile" onclick="toastCapability('image_generation')"><span>🖼️</span>تصویر</button>
+        <button class="side-tile" onclick="toastCapability('video_generation')"><span>🎬</span>ویدئو</button>
+        <button class="side-tile" onclick="toastCapability('audio_generation')"><span>🎵</span>صوت</button>
+        <button class="side-tile" onclick="toastCapability('voice_input')"><span>🎙️</span>گفتار</button>
+      </div>
+      <div class="side-label">ابزارها و مهارت‌ها</div>
+      <button class="side-item" onclick="closePanel();toggleAssistMenu()"><span class="si">🤖</span>دستیارهای تخصصی</button>
+      <button class="side-item" onclick="openWorkbench('skills')"><span class="si">🧰</span>فهرست مهارت‌ها</button>
+      <button class="side-item" onclick="openWorkbench('agents')"><span class="si">🧭</span>عامل‌ها و گردش‌کار</button>
+      <button class="side-item" onclick="openWorkbench('knowledge')"><span class="si">📁</span>مدیریت فایل‌ها</button>
+      <button class="buy-plan-btn plan-dark" onclick="openPricing()"><span class="bp-ico">⚡</span> پلن‌ها و اعتبار</button>
+      <button class="side-item" onclick="openWorkbench('status')"><span class="si">⚙️</span>تنظیمات حساب و امنیت</button>
+      <div class="side-label">جارچیا</div>
+      <a class="side-item side-link jarchiya-home" href="/" title="صفحه اصلی"><span class="si">✦</span>صفحه اصلی</a>
+    </div>
+  </div>
+</aside>
+
+<div class="avatar-backdrop hidden" id="avatar-backdrop" onclick="closeAvatarMenu()"></div>
+<div class="avatar-menu" id="avatar-menu">
+  <div class="am-header"><div class="am-avatar">آ</div><div class="am-info"><div class="am-name">کاربر مهمان</div><div class="am-sub">حافظه و گفتگو روی سرور ذخیره می‌شود</div><button class="am-login-btn" onclick="closeAvatarMenu();openAuth()">ورود / ثبت‌نام</button></div><button class="am-close" onclick="closeAvatarMenu()">×</button></div>
+  <div class="am-body"><div class="am-label">دسترسی سریع</div><div class="side-grid"><button class="side-tile" onclick="openWorkbench('skills')"><span>🧰</span>مهارت‌ها</button><button class="side-tile" onclick="openWorkbench('memory')"><span>🧠</span>حافظه</button><button class="side-tile" onclick="openWorkbench('history')"><span>💬</span>تاریخچه</button><button class="side-tile" onclick="toggleModels()"><span>◈</span>موتورها</button></div>
+    <div class="am-footer"><button class="buy-plan-btn" onclick="openPricing()"><span class="bp-ico">⚡</span> پلن‌ها و اعتبار</button><button class="side-item" onclick="openWorkbench('status')"><span class="si">⚙️</span>تنظیمات حساب</button><button class="side-item am-logout" onclick="toast('ورود مهمان فعال است؛ نشست مرورگر با بستن پنجره حذف نمی‌شود.')"><span class="si">🚪</span>خروج</button></div>
+  </div>
+</div>
+
+<div class="assist-menu hidden" id="assist-menu"><div class="assist-head"><span>دستیارهای تخصصی</span><button class="am-close" onclick="closeAssistMenu()">×</button></div><div class="assist-grid">
+  <button class="assist-tile aa1" onclick="selectCategory('shopping','فروشگاه');closeAssistMenu()"><span class="at-ico">🛍️</span>فروشگاه</button>
+  <button class="assist-tile aa2" onclick="selectCategory('clinic','اطلاعات سلامت');closeAssistMenu()"><span class="at-ico">🏥</span>سلامت</button>
+  <button class="assist-tile aa3" onclick="selectCategory('realestate','املاک');closeAssistMenu()"><span class="at-ico">🏠</span>املاک</button>
+  <button class="assist-tile aa4" onclick="selectCategory('education','آموزش');closeAssistMenu()"><span class="at-ico">📚</span>آموزش</button>
+  <button class="assist-tile aa5" onclick="selectCategory('restaurant','رستوران');closeAssistMenu()"><span class="at-ico">🍕</span>رستوران</button>
+  <button class="assist-tile aa6" onclick="selectCategory('legal','حقوقی');closeAssistMenu()"><span class="at-ico">⚖️</span>حقوقی</button>
+  <button class="assist-tile aa7" onclick="selectCategory('finance','مالی');closeAssistMenu()"><span class="at-ico">💰</span>مالی</button>
+  <button class="assist-tile aa8" onclick="selectCategory('support','پشتیبانی فنی');closeAssistMenu()"><span class="at-ico">🔧</span>فنی</button>
+  <button class="assist-tile aa9" onclick="selectCategory('general','دستیار عمومی');closeAssistMenu()"><span class="at-ico">🤖</span>عمومی</button>
+</div></div>
+
+<div class="theme-menu hidden" id="theme-menu"><div class="theme-head">ظاهر برنامه</div><div class="mode-switch"><button type="button" id="mode-light-btn" class="active" onclick="setMode('light')">☀ روشن</button><button type="button" id="mode-dark-btn" onclick="setMode('dark')">☾ تیره جارچیا</button></div><div class="theme-head" style="margin-top:4px">رنگ تاکیدی</div><div class="theme-swatches"><button class="swatch sw-orange" onclick="setTheme('orange')" title="نارنجی"></button><button class="swatch sw-purple" onclick="setTheme('purple')" title="بنفش"></button><button class="swatch sw-green" onclick="setTheme('green')" title="سبز"></button><button class="swatch sw-blue" onclick="setTheme('blue')" title="آبی"></button><button class="swatch sw-pink" onclick="setTheme('pink')" title="صورتی"></button></div></div>
+
+<div class="pricing-backdrop hidden" id="pricing-backdrop"><div class="pricing-modal" id="pricing-modal"><div class="pricing-glow g1"></div><div class="pricing-glow g2"></div><div class="pricing-glow g3"></div><button class="pricing-close" onclick="closePricing()">×</button><div class="pricing-head"><div class="ph-logo"><div class="logo-mark">✦</div><span>آشا</span></div><h2>پلن‌ها و اعتبار آشا</h2><p>ساختار قیمت‌گذاری در این نسخه صرفاً الگوی رابط است؛ تا اتصال درگاه و تعرفه قطعی، خریدی انجام نمی‌شود.</p></div><div class="pricing-grid">
+  <div class="price-card"><div class="pc-name">پایه</div><div class="pc-credit">⚡ ۴۰۰</div><div class="pc-link">دسترسی بر اساس قابلیت‌های فعال</div><div class="pc-features"><span>گفتگو و حافظه پایدار</span><span>مهارت‌های پایه</span><span>محدودیت متناسب با موتور</span></div><div class="pc-divider"></div><div class="pc-price">قیمت در حال تعیین</div><div class="pc-per"><span>تعرفه پس از اتصال پرداخت منتشر می‌شود</span></div><button class="pc-buy" disabled>پرداخت هنوز فعال نیست</button></div>
+  <div class="price-card popular"><div class="pc-ribbon">پیشنهادی</div><div class="pc-name">پلاس</div><div class="pc-credit">⚡ ۸۶۵</div><div class="pc-gift">ساختار نمونه پلن</div><div class="pc-features"><span>گفتگو و حافظه پایدار</span><span>مهارت‌های توسعه‌یافته</span><span>اولویت پردازش پس از راه‌اندازی</span></div><div class="pc-divider"></div><div class="pc-price">قیمت در حال تعیین</div><div class="pc-per"><span>تعرفه نهایی توسط مدیر تعیین می‌شود</span></div><button class="pc-buy" disabled>پرداخت هنوز فعال نیست</button></div>
+  <div class="price-card"><div class="pc-name">حرفه‌ای</div><div class="pc-credit">⚡ ۱۹۲۰</div><div class="pc-link">ویژه کاربران حرفه‌ای</div><div class="pc-features"><span>ظرفیت بالاتر</span><span>مهارت‌ها و گردش‌کارها</span><span>مدیریت پروژه‌ها</span></div><div class="pc-divider"></div><div class="pc-price">قیمت در حال تعیین</div><div class="pc-per"><span>تعرفه نهایی توسط مدیر تعیین می‌شود</span></div><button class="pc-buy" disabled>پرداخت هنوز فعال نیست</button></div>
+  <div class="price-card ultra"><div class="pc-name">سازمانی</div><div class="pc-credit">⚡ اختصاصی</div><div class="pc-link">برای تیم‌ها و سازمان‌ها</div><div class="pc-features"><span>کنترل دسترسی و چندمستاجری</span><span>اتصال موتور اختصاصی</span><span>پشتیبانی و SLA قراردادی</span></div><div class="pc-divider"></div><div class="pc-price">توافقی</div><div class="pc-per"><span>پس از آماده‌شدن نسخه سازمانی</span></div><button class="pc-buy" disabled>درخواست سازمانی بعداً فعال می‌شود</button></div>
+</div><div class="pricing-foot">در حال حاضر هیچ پرداخت واقعی انجام نمی‌شود.</div></div></div>
+
+<div class="auth-backdrop hidden" id="auth-backdrop"><div class="auth-modal" id="auth-modal"><button class="auth-close" onclick="closeAuth()">×</button><div class="auth-logo"><div class="logo-mark">✦</div><span>آشا</span></div><h3>ورود یا ثبت‌نام</h3><p>احراز هویت واقعی پس از اتصال درگاه پیامک یا ایمیل فعال می‌شود. در حال حاضر نشست مهمان مرورگر برای آزمایش هسته استفاده می‌شود.</p><div class="auth-phone-row"><div class="auth-flag">🇮🇷 ۹۸+</div><input type="tel" class="auth-input" id="auth-phone" placeholder="شماره همراه" disabled></div><div class="auth-terms">ارسال کد تا زمان اتصال سرویس پیامک غیرفعال است.</div><button class="auth-submit" disabled>ارسال کد پس از اتصال سرویس فعال می‌شود</button><div class="auth-divider"><span>ورود با گوگل نیز هنوز پیکربندی نشده است</span></div><button class="auth-google" disabled>ورود با گوگل — غیرفعال</button></div></div>
+
+<div class="workbench-backdrop hidden" id="workbench-backdrop" onclick="if(event.target===this)closeWorkbench()">
+  <section class="workbench-panel" role="dialog" aria-modal="true" aria-labelledby="workbench-title">
+    <header class="workbench-header"><div><div class="wb-eyebrow">ASHA WORKSPACE</div><h2 id="workbench-title">میزکار آشا</h2></div><button class="am-close" onclick="closeWorkbench()" aria-label="بستن">×</button></header>
+    <nav class="workbench-tabs" aria-label="بخش‌های میزکار">
+      <button data-wb-tab="history" onclick="openWorkbench('history')">گفتگوها</button>
+      <button data-wb-tab="memory" onclick="openWorkbench('memory')">حافظه</button>
+      <button data-wb-tab="knowledge" onclick="openWorkbench('knowledge')">دانش</button>
+      <button data-wb-tab="skills" onclick="openWorkbench('skills')">مهارت‌ها</button>
+      <button data-wb-tab="agents" onclick="openWorkbench('agents')">عامل‌ها</button>
+      <button data-wb-tab="status" onclick="openWorkbench('status')">وضعیت</button>
+    </nav>
+    <div class="workbench-content" id="workbench-content"><div class="wb-empty">در حال بارگذاری…</div></div>
+  </section>
+</div>
+
+<div class="model-menu hidden" id="model-menu"><button disabled>در حال دریافت فهرست موتورهای سرور...</button></div>
+<div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
